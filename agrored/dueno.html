@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganancias Dueño | AgroRed Edomex</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="navbar">
+        <div>
+            <h2>AgroRed Edomex — Panel del Dueño</h2>
+            <small id="info-usuario"></small>
+        </div>
+        <div>
+            <span class="badge-prueba">Datos de prueba</span>
+            <button class="btn-secundario" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="grid-3">
+            <div class="card kpi-box">
+                <div>Ganancia Total Liberada</div>
+                <div class="kpi-numero" id="kpi-total">$0.00</div>
+                <small>Membresías + ventas concretadas</small>
+            </div>
+            <div class="card kpi-box">
+                <div>Por Membresías de Productores</div>
+                <div class="kpi-numero" id="kpi-membresias">$0.00</div>
+                <small id="kpi-cant-membresias">0 membresías activas</small>
+            </div>
+            <div class="card kpi-box">
+                <div>Comisiones Liberadas (8%–17%)</div>
+                <div class="kpi-numero" id="kpi-comisiones">$0.00</div>
+                <small id="kpi-retenidas">Retenido en proceso: $0.00</small>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Detalle de Operaciones y Comisiones</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pedido</th>
+                        <th>Producto / Municipio</th>
+                        <th>Productor</th>
+                        <th>Cajas</th>
+                        <th>Subtotal</th>
+                        <th>% Comisión</th>
+                        <th>Ganancia</th>
+                        <th>Liberación</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-finanzas"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

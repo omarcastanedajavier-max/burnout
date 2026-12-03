@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroRed Edomex | Acceso</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-campo">
+    <main class="auth-container">
+        <h1>AgroRed Edomex</h1>
+        <p class="badge-prueba">Plataforma Demo - Datos y precios de prueba</p>
+
+        <div class="tabs">
+            <button type="button" id="tab-login" class="active" onclick="mostrarTab('login')">Iniciar Sesión</button>
+            <button type="button" id="tab-registro" onclick="mostrarTab('registro')">Registrarse</button>
+        </div>
+
+        <!-- Formulario Login -->
+        <form id="form-login" class="auth-form">
+            <label>Correo electrónico</label>
+            <input type="email" name="correo" required placeholder="ejemplo@correo.com">
+            
+            <label>Contraseña</label>
+            <input type="password" name="password" required placeholder="••••••••">
+            
+            <button type="submit" class="btn-primario">Entrar</button>
+        </form>
+
+        <!-- Formulario Registro -->
+        <form id="form-registro" class="auth-form oculto">
+            <label>Nombre completo o Rancho/Negocio</label>
+            <input type="text" name="nombre" required placeholder="Ej. Juan Pérez / Huerta San José">
+
+            <label>Correo electrónico</label>
+            <input type="email" name="correo" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+
+            <label>Tipo de cuenta</label>
+            <select name="rol" required>
+                <option value="productor">Productor (Vender cosecha)</option>
+                <option value="comprador">Comprador (Buscar cajas)</option>
+            </select>
+
+            <label>Municipio (Estado de México)</label>
+            <select name="municipio" required>
+                <option value="Almoloya de Alquisiras">Almoloya de Alquisiras</option>
+                <option value="Coatepec Harinas">Coatepec Harinas</option>
+                <option value="Tenancingo">Tenancingo</option>
+                <option value="Villa Guerrero">Villa Guerrero</option>
+                <option value="Texcaltitlán">Texcaltitlán</option>
+                <option value="Sultepec">Sultepec</option>
+                <option value="Zacualpan">Zacualpan</option>
+                <option value="Toluca">Toluca</option>
+                <option value="Metepec">Metepec</option>
+                <option value="Valle de Bravo">Valle de Bravo</option>
+                <option value="Ixtapan de la Sal">Ixtapan de la Sal</option>
+            </select>
+
+            <button type="submit" class="btn-primario">Crear Cuenta</button>
+        </form>
+        <div id="mensaje-auth" class="alerta"></div>
+    </main>
+
+    <script>
+        function mostrarTab(tab) {
+            document.getElementById('form-login').classList.toggle('oculto', tab !== 'login');
+            document.getElementById('form-registro').classList.toggle('oculto', tab !== 'registro');
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-registro').classList.toggle('active', tab === 'registro');
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

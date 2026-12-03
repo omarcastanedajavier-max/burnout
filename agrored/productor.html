@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Productor | AgroRed Edomex</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="navbar">
+        <div>
+            <h2>AgroRed Edomex — Panel del Productor</h2>
+            <small id="info-usuario"></small>
+        </div>
+        <div>
+            <span class="badge-prueba">Datos y precios de prueba</span>
+            <button type="button" class="btn-secundario" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section id="bloque-membresia" class="card oculto" style="border-left: 5px solid #e07a5f;">
+            <h3>Activa tu Membresía de Productor</h3>
+            <p>Para publicar tus cosechas y recibir solicitudes de compra en el Estado de México, activa tu membresía mensual ($250.00 MXN — Simulación Hackathon).</p>
+            <button type="button" class="btn-primario" style="max-width: 260px;" onclick="activarMembresia()">Activar Membresía Ahora</button>
+        </section>
+
+        <div id="panel-activo" class="oculto">
+            <div class="grid-2">
+                <section class="card">
+                    <h3 id="titulo-form-producto">Publicar Nueva Cosecha</h3>
+                    <form id="form-producto" enctype="multipart/form-data">
+                        <input type="hidden" name="id" id="prod-id" value="0">
+
+                        <label>Nombre del producto</label>
+                        <input type="text" name="nombre" id="prod-nombre" required placeholder="Ej. Aguacate Hass, Tomate Rojo, Durazno">
+
+                        <label>Descripción / Calidad</label>
+                        <textarea name="descripcion" id="prod-desc" rows="2" placeholder="Ej. Caja de 20 kg, corte reciente de primera calidad"></textarea>
+
+                        <label>Precio por caja ($ MXN - Prueba)</label>
+                        <input type="number" step="0.01" name="precio_caja" id="prod-precio" required placeholder="350.00">
+
+                        <label>Cajas disponibles</label>
+                        <input type="number" name="cajas_disponibles" id="prod-cajas" required placeholder="120">
+
+                        <label>Fotografía del producto</label>
+                        <input type="file" name="foto" accept="image/*">
+
+                        <button type="submit" class="btn-primario">Guardar Producto</button>
+                        <button type="button" id="btn-cancelar-edicion" class="btn-secundario oculto" onclick="resetFormProducto()">Cancelar Edición</button>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <h3>Mis Camiones de Carga</h3>
+                    <form id="form-camion">
+                        <label>Nombre o alias de la unidad</label>
+                        <input type="text" name="alias_unidad" required placeholder="Ej. Camioneta Nissan / Torton Blanco">
+
+                        <label>Tamaño de unidad</label>
+                        <select name="tamano" id="camion-tamano" onchange="sugerirCapacidad()">
+                            <option value="pequeno">Pequeño (Pickup / 1.5 Ton - hasta 50 cajas)</option>
+                            <option value="mediano">Mediano (3.5 Ton - hasta 150 cajas)</option>
+                            <option value="grande">Grande (Torton / Rabón - más de 150 cajas)</option>
+                        </select>
+
+                        <label>Capacidad máxima (en cajas)</label>
+                        <input type="number" name="capacidad_cajas" id="camion-capacidad" value="50" required>
+
+                        <label>Placas (opcional)</label>
+                        <input type="text" name="placas" placeholder="Ej. LF-45-901">
+
+                        <button type="submit" class="btn-primario">Registrar Camión</button>
+                    </form>
+
+                    <h4 style="margin-top: 1.5rem;">Unidades Registradas</h4>
+                    <table>
+                        <thead>
+                            <tr><th>Unidad</th><th>Tamaño</th><th>Capacidad</th><th>Acción</th></tr>
+                        </thead>
+                        <tbody id="tabla-camiones"></tbody>
+                    </table>
+                </section>
+            </div>
+
+            <section class="card">
+                <h3>Mis Publicaciones Activas</h3>
+                <table>
+                    <thead>
+                        <tr><th>Foto</th><th>Producto</th><th>Municipio</th><th>Precio/Caja</th><th>Cajas Disp.</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="tabla-mis-productos"></tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <h3>Solicitudes de Pedido Recibidas</h3>
+                <p><small>Selecciona un camión acorde a la cantidad de cajas solicitadas y actualiza el estado del envío.</small></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Comprador</th>
+                            <th>Producto / Cajas</th>
+                            <th>Total Operación</th>
+                            <th>Camión Asignado</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-pedidos-productor"></tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <h3>Mensajes de Compradores</h3>
+                <div id="lista-chats-productor"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal Chat -->
+    <div id="modal-chat" class="modal-overlay oculto">
+        <div class="modal-chat">
+            <div class="chat-header">
+                <h4 id="chat-titulo" style="margin:0;">Chat con Comprador</h4>
+                <button type="button" class="btn-peligro" style="margin:0;padding:4px 10px;" onclick="cerrarChat()">X</button>
+            </div>
+            <div id="chat-mensajes" class="chat-caja"></div>
+            <form id="form-chat" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Escribe tu respuesta al comprador..." required>
+                <button type="submit" class="btn-primario">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

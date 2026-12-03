@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Comprador | AgroRed Edomex</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="navbar">
+        <div>
+            <h2>AgroRed Edomex — Catálogo de Cosechas</h2>
+            <small id="info-usuario"></small>
+        </div>
+        <div>
+            <span class="badge-prueba">Precios y disponibilidad de prueba</span>
+            <button type="button" class="btn-secundario" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="card">
+            <h3>Buscar Cosechas por Municipio y Producto</h3>
+            <div class="grid-3">
+                <div>
+                    <label>Municipio (Estado de México)</label>
+                    <select id="filtro-municipio" onchange="cargarCatalogo()">
+                        <option value="">Todos los municipios</option>
+                        <option value="Almoloya de Alquisiras">Almoloya de Alquisiras</option>
+                        <option value="Coatepec Harinas">Coatepec Harinas</option>
+                        <option value="Tenancingo">Tenancingo</option>
+                        <option value="Villa Guerrero">Villa Guerrero</option>
+                        <option value="Texcaltitlán">Texcaltitlán</option>
+                        <option value="Sultepec">Sultepec</option>
+                        <option value="Zacualpan">Zacualpan</option>
+                        <option value="Toluca">Toluca</option>
+                        <option value="Metepec">Metepec</option>
+                        <option value="Valle de Bravo">Valle de Bravo</option>
+                        <option value="Ixtapan de la Sal">Ixtapan de la Sal</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Nombre del producto</label>
+                    <input type="text" id="filtro-producto" oninput="cargarCatalogo()" placeholder="Ej. Aguacate, Tomate, Durazno...">
+                </div>
+                <div>
+                    <label>Cajas mínimas requeridas</label>
+                    <input type="number" id="filtro-cajas-min" min="0" oninput="cargarCatalogo()" placeholder="Ej. 20">
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo-grid" class="grid-3"></section>
+
+        <section class="card" style="margin-top: 1.5rem;">
+            <h3>Mis Solicitudes de Pedido</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Folio</th>
+                        <th>Producto</th>
+                        <th>Municipio</th>
+                        <th>Cajas</th>
+                        <th>Total</th>
+                        <th>Unidad de Envío</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-mis-compras"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Modal Chat -->
+    <div id="modal-chat" class="modal-overlay oculto">
+        <div class="modal-chat">
+            <div class="chat-header">
+                <h4 id="chat-titulo" style="margin:0;">Chat con Productor</h4>
+                <button type="button" class="btn-peligro" style="margin:0;padding:4px 10px;" onclick="cerrarChat()">X</button>
+            </div>
+            <div id="chat-mensajes" class="chat-caja"></div>
+            <form id="form-chat" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Escribe tu mensaje al vendedor..." required>
+                <button type="submit" class="btn-primario">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
